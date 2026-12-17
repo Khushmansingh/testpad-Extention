@@ -1,0 +1,29 @@
+{
+  "manifest_version": 3,
+  "name": "Custom TestPad Panel",
+  "description": "Layout, Theme, Font & Effects Customizer for Chitkara TestPad",
+  "version": "1.0",
+  "host_permissions": [
+    "https://course.testpad.chitkara.edu.in/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://course.testpad.chitkara.edu.in/*"
+      ],
+      "js": ["main.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "TestPad Customizer",
+    "default_icon": {
+      "16": "icon.png",
+      "48": "icon.png",
+      "128": "icon.png"
+    }
+  }
+}
